@@ -1,22 +1,29 @@
-# Sahulat Frontend (React + Vite + Tailwind)
+# Sahulat
 
-## Setup
-1. `npm install`
-2. Copy `.env.example` to `.env`. Set `VITE_API_URL` to your backend URL (e.g. `http://localhost:5000/api`).
-3. `npm run dev` and open http://localhost:5173
+Backend for **Sahulat**, built for the **FemHack 2026 (MWAD-F)** hackathon.
 
-Test logins (after running the backend seed): `customer@sahulat.test`, `provider@sahulat.test`, `admin@sahulat.test`. Password: `Password123!`
+## About
 
-## Deploy on Vercel
-1. Import this folder as a Vercel project. Framework preset: Vite.
-2. Add the environment variable `VITE_API_URL` = `https://<backend>.vercel.app/api`
-3. Redeploy after changing any `VITE_` variable.
-4. On the backend, set `CLIENT_URL` to this frontend's URL (no trailing slash).
+This repository contains the Sahulat backend: a REST API with real-time support through Socket.IO.
 
-## Notes
-- Live updates use polling (every 5 to 10 seconds), not Socket.IO.
-- The JWT is kept in localStorage for simplicity.
-- The backend checks all roles and ownership. The frontend only hides buttons.
+## Features
 
-## AI tools used
-Declare here: (fill in before submission)
+- **Verified providers**: service providers are verified so users can trust who they are dealing with
+- **Personal dashboard**: each user gets their own dashboard to manage their account and activity
+- **Strong database**: reliable, structured data storage on MongoDB Atlas with Mongoose schemas
+- **Secure authentication**: JWT-based login with passwords hashed using bcryptjs
+- **Image uploads**: images handled with Multer and stored on Cloudinary
+- **Real-time updates**: live events and notifications through Socket.IO
+- **REST API**: clean, resource-based endpoints for the frontend
+
+## Tech Stack
+
+| Purpose | Technology |
+|---|---|
+| Runtime | Node.js |
+| Framework | Express |
+| Database | MongoDB Atlas with Mongoose |
+| Authentication | JWT, bcryptjs |
+| File uploads | Multer, Cloudinary |
+| Real-time | Socket.IO |
+| Deployment | Vercel |
