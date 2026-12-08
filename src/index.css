@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root, [data-theme="light"] {
+  --color-bg: #f6fcfd;
+  --color-surface: #ffffff;
+  --color-surface-raised: #DFF4F7;
+  --color-primary: #00A5C8;
+  --color-secondary: #0077A3;
+  --color-text: #07222d;
+  --color-muted: #3b6373;
+  --color-border: rgba(0, 119, 163, 0.18);
+  --gradient-primary: linear-gradient(125deg, #00A5C8 0%, #0077A3 100%);
+  --shadow-card: 0 14px 36px rgba(0, 119, 163, 0.10);
+  --shadow-elevated: 0 24px 65px rgba(0, 119, 163, 0.16);
+  --gradient-glow: radial-gradient(circle, rgba(0, 165, 200, 0.24), transparent 68%);
+}
+
+[data-theme="dark"] {
+  --color-bg: #101829;
+  --color-surface: #18233A;
+  --color-surface-raised: #405873;
+  --color-primary: #748BA7;
+  --color-secondary: #405873;
+  --color-text: #f2f6fb;
+  --color-muted: #9eb1c7;
+  --color-border: rgba(116, 139, 167, 0.25);
+  --gradient-primary: linear-gradient(125deg, #405873 0%, #748BA7 100%);
+  --shadow-card: 0 16px 40px rgba(8, 13, 24, 0.42);
+  --shadow-elevated: 0 26px 75px rgba(7, 11, 20, 0.55);
+  --gradient-glow: radial-gradient(circle, rgba(116, 139, 167, 0.26), transparent 68%);
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  transition: background 350ms ease, color 350ms ease;
+}
+
+.glass-panel {
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-card);
+}
+
+.btn-sahulat-primary {
+  background: var(--gradient-primary);
+  color: #ffffff;
+  transition: transform 200ms ease, filter 200ms ease;
+}
+
+.btn-sahulat-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.sahulat-input {
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.sahulat-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-rise {
+  animation: riseIn 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
